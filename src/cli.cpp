@@ -50,7 +50,16 @@ CliOptions parse_args(int argc, char* argv[])
     
         if( argc >= 3 ) {
             try{
-                opts.recent_limit = std::stoi(argv[2]);
+                int val = std::stoi(argv[2]);
+                if( val >= 1){ 
+                    opts.recent_limit = val;
+                }
+                else
+                {
+                    opts.command = Command::Invalid;
+                    opts.error_message = "recent limit can't be negative";
+                    return opts;
+                }
             } catch (const std::exception& e) {
                 opts.command = Command::Invalid;
                 opts.error_message = "Invalid argument to recent";
@@ -69,7 +78,14 @@ CliOptions parse_args(int argc, char* argv[])
             opts.undo_last_batch = true;
         } else {
             try{
-                opts.undo_move_id = std::stoi(argv[2]);
+                int val = std::stoi(argv[2]);
+                if(val >= 1) {
+                    opts.undo_move_id = val;
+                } else {
+                    opts.command = Command::Invalid;
+                    opts.error_message = "Invalid Undo ID";
+                    return opts;
+                }
             } catch (const std::exception& e) {
                 opts.command = Command::Invalid;
                 opts.error_message = " Invalid argument for undo ID";
